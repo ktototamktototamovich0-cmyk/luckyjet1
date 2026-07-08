@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>1WIN // LUCKY JET TERMINAL</title>
+    <style>
+        :root {
+            --bg-main: #0a0b16;
+            --bg-card: rgba(15, 17, 34, 0.75);
+            --accent-purple: #7826ff;
+            --accent-gold: #ffb800;
+            --accent-cyan: #00f0ff;
+            --text-muted: #626c8a;
+            --gold-glow: rgba(255, 184, 0, 0.3);
+            --purple-glow: rgba(120, 38, 255, 0.25);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Высокотехнологичный живой фон в стиле 1win */
+        .bg-grid {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(120, 38, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            z-index: 0;
+        }
+
+        /* Движущаяся неоновая туманность */
+        .glow-sphere {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(120, 38, 255, 0.2) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatGlow 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(-60%, -40%) scale(1); }
+            100% { transform: translate(-40%, -60%) scale(1.15); }
+        }
+
+        /* Премиальный стеклянный контейнер с двойной рамкой */
+        .container {
+            width: 92%;
+            max-width: 390px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            z-index: 1;
+            position: relative;
+            box-sizing: border-box;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+        }
+
+        /* Хедер */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 14px;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 15px;
+            letter-spacing: 2.5px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .brand span { 
+            color: var(--accent-gold); 
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        /* Статус-бар как у настоящих радар-ботов */
+        .status-badge {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            background: rgba(0, 240, 255, 0.07);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .status-badge.processing {
+            color: var(--accent-gold);
+            background: rgba(255, 184, 0, 0.07);
+            border-color: rgba(255, 184, 0, 0.3);
+            box-shadow: 0 0 15px rgba(255, 184, 0, 0.15);
+        }
+
+        /* Главное табло с коэффициентом (Золотой градиент LuckyJet) */
+        .display-section {
+            text-align: center;
+            padding: 35px 0;
+            position: relative;
+        }
+
+        #multiplier {
+            font-size: 76px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 30%, #ffdf79 60%, #ffb800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            font-variant-numeric: tabular-nums;
+            filter: drop-shadow(0 0 25px var(--gold-glow));
+            letter-spacing: -1px;
+            transition: filter 0.4s ease;
+            will-change: transform;
+            animation: textPulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes textPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+
+        #multiplier.loading {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: none;
+        }
+
+        /* Терминал логов */
+        .terminal-box {
+            background: rgba(5, 6, 15, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            padding: 16px;
+            height: 125px;
+            overflow-y: auto;
+            font-family: 'SF Mono', SFMono-Regular, Consolas, monospace;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        .terminal-box::-webkit-scrollbar { width: 4px; }
+        .terminal-box::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+
+        .log-line {
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0;
+            transform: translateY(6px);
+            animation: fadeInLine 0.25s forwards cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInLine {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .log-line.active { color: var(--accent-cyan); }
+        
+        /* Победный фиолетово-золотой лог */
+        .log-line.success { 
+            color: #ffb800; 
+            text-shadow: 0 0 10px rgba(255, 184, 0, 0.4);
+            font-weight: 800;
+        }
+
+        /* Кнопка GET FORECAST в стиле главной кнопки ставки LuckyJet */
+        .action-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #7826ff 0%, #b026ff 50%, #7826ff 100%);
+            background-size: 200% auto;
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 20px;
+            margin-top: 22px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(120, 38, 255, 0.35);
+            transition: all 0.3s ease;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            animation: gradientMove 4s infinite linear;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .action-btn:hover:not(:disabled) {
+            box-shadow: 0 12px 30px rgba(120, 38, 255, 0.6);
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .action-btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .action-btn:disabled {
+            background: #191b2b;
+            color: #3f4461;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: none;
+            cursor: not-allowed;
+            animation: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="glow-sphere"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="brand">LUCKY<span>JET</span></div>
+            <div class="status-badge" id="status">RADAR_READY</div>
+        </div>
+
+        <div class="display-section">
+            <h1 id="multiplier">1.00x</h1>
+        </div>
+
+        <div class="terminal-box" id="terminal">
+            <div class="log-line">[SYSTEM] Neural core connected. Ready to intercept logs.</div>
+        </div>
+
+        <button class="action-btn" id="mainBtn">GET FORECAST</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const CONFIG = {
+                phraseDelay: 350,       // Задержка между строками лога (мс)
+                shuffleInterval: 45,    // Частота смены фейковых цифр (мс)
+                minResult: 1.45,
+                maxResult: 6.20
+            };
+
+            const terminalPhrases = [
+                "Connecting to 1win server cluster...",
+                "Intercepting live hash sequence...",
+                "Analyzing active player coefficients...",
+                "Decoding server seed SHA-512...",
+                "Filtering proxy anti-cheat delays...",
+                "Compiling probability curve...",
+                "PREDICTED CRASH POINT:"
+            ];
+
+            const DOM = {
+                btn: document.getElementById('mainBtn'),
+                status: document.getElementById('status'),
+                term: document.getElementById('terminal'),
+                mult: document.getElementById('multiplier')
+            };
+
+            let shuffleTimer = null;
+
+            function addLogLine(text, type = '') {
+                const line = document.createElement('div');
+                line.className = `log-line ${type}`;
+                line.innerText = text;
+                DOM.term.appendChild(line);
+                DOM.term.scrollTop = DOM.term.scrollHeight;
+            }
+
+            function getRandomMultiplier() {
+                return (Math.random() * (CONFIG.maxResult - CONFIG.minResult) + CONFIG.minResult).toFixed(2) + 'x';
+            }
+
+            DOM.btn.addEventListener('click', () => {
+                // Блокировка элементов интерфейса
+                DOM.btn.disabled = true;
+                DOM.status.innerText = 'SCANNING';
+                DOM.status.classList.add('processing');
+                DOM.mult.classList.add('loading');
+                
+                // Очистка старых логов (оставляем только приветственный)
+                DOM.term.innerHTML = '<div class="log-line">[SYSTEM] Restarting algorithm session...</div>';
+
+                // Запуск красивого "шаффла" (мерцания) цифр во время симуляции загрузки
+                shuffleTimer = setInterval(() => {
+                    DOM.mult.innerText = getRandomMultiplier();
+                }, CONFIG.shuffleInterval);
+
+                // Последовательный вывод логов с помощью цепочки промисов
+                let currentPromise = Promise.resolve();
+
+                terminalPhrases.forEach((phrase, index) => {
+                    currentPromise = currentPromise.then(() => {
+                        return new Promise((resolve) => {
+                            setTimeout(() => {
+                                const isLast = index === terminalPhrases.length - 1;
+                                addLogLine(isLast ? `[✔] ${phrase}` : `[>] ${phrase}`, isLast ? 'active' : '');
+                                resolve();
+                            }, CONFIG.phraseDelay);
+                        });
+                    });
+                });
+
+                // Финальный результат
+                currentPromise.then(() => {
+                    setTimeout(() => {
+                        clearInterval(shuffleTimer);
+                        
+                        // Генерация финального "иксового" коэффициента
+                        const finalResult = (Math.random() * (CONFIG.maxResult - CONFIG.minResult) + CONFIG.minResult).toFixed(2);
+                        
+                        DOM.mult.innerText = finalResult + 'x';
+                        DOM.mult.classList.remove('loading');
+                        
+                        addLogLine(`[SUCCESS] TARGET LOCKED AT ${finalResult}x`, 'success');
+                        
+                        DOM.status.innerText = 'CORE_READY';
+                        DOM.status.classList.remove('processing');
+                        DOM.btn.disabled = false;
+                    }, 400);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
